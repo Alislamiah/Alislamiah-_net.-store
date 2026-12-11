@@ -1,513 +1,412 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alislamiah Store — متجر التطبيقات</title>
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b0f1a;
-      --bg-card: #141b2d;
-      --bg-elevated: #1a2336;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f0f4ff;
-      --text-muted: #8b9bb8;
-      --accent: #0a84ff;
-      --accent-hover: #3399ff;
-      --accent-soft: rgba(10, 132, 255, 0.15);
-      --success: #30d158;
-      --radius: 16px;
-      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#071326">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>Alislamiah Store</title>
+<link rel="icon" type="image/png" href="icon.png">
 
-    body {
-      font-family: 'Cairo', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-    }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
 
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 15, 26, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-    }
+body{
+  min-height:100vh;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 10% 0%,#173d78 0%,transparent 43%),
+    radial-gradient(ellipse at 95% 85%,#102c59 0%,transparent 40%),
+    #071326;
+}
 
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(5,15,32,.65);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      flex-shrink: 0;
-    }
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:20px;
+  font-weight:750;
+}
 
-    .logo img {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-    }
+.brand img{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  border-radius:11px;
+}
 
-    .logo-text {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
+.brand span{
+  color:#79aaff;
+}
 
-    .logo-text span {
-      color: var(--accent);
-    }
+.store-tag{
+  font-size:12px;
+  color:#8faedb;
+  letter-spacing:1px;
+}
 
-    /* Search */
-    .search-wrap {
-      flex: 1;
-      max-width: 480px;
-      position: relative;
-    }
+.container{
+  width:88%;
+  max-width:1050px;
+  margin:48px auto;
+}
 
-    .search-wrap input {
-      width: 100%;
-      padding: 12px 18px 12px 48px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
+.search-box{
+  width:100%;
+  height:58px;
+  border:1px solid rgba(135,177,255,.2);
+  background:rgba(255,255,255,.065);
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  gap:13px;
+  transition:.25s;
+}
 
-    .search-wrap input::placeholder {
-      color: var(--text-muted);
-    }
+.search-box:focus-within{
+  border-color:#579bff;
+  box-shadow:0 0 22px rgba(45,125,255,.15);
+}
 
-    .search-wrap input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
+.search-icon{
+  font-size:21px;
+  color:#91b9ff;
+}
 
-    .search-icon {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
+.search-box input{
+  width:100%;
+  background:none;
+  border:none;
+  outline:none;
+  color:white;
+  font-size:15px;
+}
 
-    /* Main */
-    .main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 36px 24px 80px;
-    }
+.search-box input::placeholder{
+  color:#8192aa;
+}
 
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+.section-title{
+  margin-top:55px;
+  margin-bottom:23px;
+}
 
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 28px;
-    }
+.section-title h1{
+  font-size:29px;
+  font-weight:750;
+  letter-spacing:-.5px;
+}
 
-    /* Hero banner */
-    .hero {
-      background: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 50%, #bf5af2 100%);
-      border-radius: 20px;
-      padding: 40px 36px;
-      margin-bottom: 48px;
-      position: relative;
-      overflow: hidden;
-    }
+.section-title p{
+  color:#849bb9;
+  margin-top:8px;
+  font-size:14px;
+}
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15), transparent 50%);
-      pointer-events: none;
-    }
+.app-card{
+  width:100%;
+  padding:27px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  background:linear-gradient(
+    125deg,
+    rgba(30,67,119,.65),
+    rgba(13,30,56,.85)
+  );
+  border:1px solid rgba(125,173,255,.19);
+  border-radius:23px;
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+  transition:.3s;
+}
 
-    .hero h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      position: relative;
-    }
+.app-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(108,167,255,.5);
+  box-shadow:0 18px 50px rgba(0,0,0,.3);
+}
 
-    .hero p {
-      font-size: 1.05rem;
-      opacity: 0.95;
-      max-width: 520px;
-      position: relative;
-    }
+.app-icon{
+  width:112px;
+  height:112px;
+  min-width:112px;
+  border-radius:24px;
+  overflow:hidden;
+  background:#142c4c;
+  box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(8px);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      position: relative;
-    }
+.app-icon img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 
-    /* App card */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
+.app-info{
+  flex:1;
+  min-width:0;
+}
 
-    .app-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
+.app-info h2{
+  font-size:25px;
+  font-weight:750;
+}
 
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-      border-color: rgba(10, 132, 255, 0.35);
-    }
+.developer{
+  color:#83adf0;
+  font-size:13px;
+  margin-top:8px;
+}
 
-    .app-card-header {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
+.description{
+  color:#c0cde0;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:13px;
+  max-width:570px;
+}
 
-    .app-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-    }
+.app-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
 
-    .app-meta h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+.android-label{
+  color:#9db3d2;
+  font-size:12px;
+}
 
-    .app-meta .platform {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.8rem;
-      color: var(--success);
-      background: rgba(48, 209, 88, 0.12);
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
+.download-btn{
+  text-decoration:none;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  background:linear-gradient(110deg,#2378ed,#3e9bff);
+  color:white;
+  padding:13px 24px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 6px 20px rgba(35,120,237,.25);
+  transition:.25s;
+}
 
-    .app-meta .developer {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 6px;
-    }
+.download-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 27px rgba(35,120,237,.4);
+  background:linear-gradient(110deg,#398aff,#55acff);
+}
 
-    .app-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      flex: 1;
-    }
+.download-btn:active{
+  transform:scale(.97);
+}
 
-    .app-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+.empty{
+  display:none;
+  color:#91a8c8;
+  text-align:center;
+  padding:40px 10px;
+  border:1px dashed rgba(255,255,255,.15);
+  border-radius:18px;
+}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
+footer{
+  margin-top:90px;
+  padding:25px;
+  text-align:center;
+  color:#637b9d;
+  font-size:12px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+@media(max-width:600px){
+  header{
+    padding:0 5%;
+    height:68px;
+  }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      flex: 1;
-    }
+  .brand{
+    font-size:17px;
+  }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
+  .container{
+    width:91%;
+    margin:35px auto;
+  }
 
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+  .section-title{
+    margin-top:43px;
+  }
 
-    .btn-secondary:hover {
-      background: #222b40;
-    }
+  .section-title h1{
+    font-size:26px;
+  }
 
-    /* Stats row */
-    .stats {
-      display: flex;
-      gap: 20px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+  .app-card{
+    padding:19px;
+    gap:15px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
 
-    .stats span {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+  .app-icon{
+    width:90px;
+    height:90px;
+    min-width:90px;
+    border-radius:20px;
+  }
 
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 24px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+  .app-info h2{
+    font-size:23px;
+  }
 
-    .footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+  .app-bottom{
+    width:100%;
+  }
 
-    /* Empty state for search */
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
+  .download-btn{
+    width:100%;
+  }
 
-    .empty-state.visible {
-      display: block;
-    }
-
-    .empty-state svg {
-      width: 64px;
-      height: 64px;
-      margin-bottom: 16px;
-      opacity: 0.4;
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .header-inner {
-        flex-wrap: wrap;
-      }
-      .search-wrap {
-        order: 3;
-        max-width: 100%;
-        width: 100%;
-      }
-      .hero {
-        padding: 28px 22px;
-      }
-      .hero h1 {
-        font-size: 1.4rem;
-      }
-      .app-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+  .store-tag{
+    font-size:10px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Header + Search -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="#" class="logo">
-        <img src="icon.png" alt="Alislamiah Store" />
-        <span class="logo-text">Alislamiah <span>Store</span></span>
-      </a>
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.3-4.3"/>
-        </svg>
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="ابحث عن التطبيقات..."
-          autocomplete="off"
-        />
-      </div>
-    </div>
-  </header>
+<header>
+  <div class="brand">
+    <img src="icon.png" alt="Alislamiah Store">
+    <div>Alislamiah <span>Store</span></div>
+  </div>
+  <div class="store-tag">APP MARKETPLACE</div>
+</header>
 
-  <main class="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-        متجر تطبيقات احترافي
-      </div>
-      <h1>Learn programming and build platforms</h1>
-      <p>اكتشف تطبيقات أندرويد عالية الجودة — تحميل مباشر وآمن من متجر Alislamiah</p>
-    </section>
+<main class="container">
 
-    <!-- Explore apps -->
-    <section>
-      <h2 class="section-title">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-        </svg>
-        Explore apps
-      </h2>
-      <p class="section-subtitle">For Android — تطبيقات جاهزة للتحميل المباشر</p>
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search apps..."
+      autocomplete="off"
+    >
+  </div>
 
-      <div class="apps-grid" id="appsGrid">
-        <!-- App Card -->
-        <article class="app-card" data-name="alislamiah base app android programming">
-          <div class="app-card-header">
-            <img src="icon.png" alt="App Icon" class="app-icon" />
-            <div class="app-meta">
-              <h3>Alislamiah Base</h3>
-              <span class="platform">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341c-.507 0-.918-.41-.918-.918s.41-.918.918-.918.918.41.918.918-.41.918-.918.918zm-11.046 0c-.507 0-.918-.41-.918-.918s.41-.918.918-.918.918.41.918.918-.41.918-.918.918zm11.405-6.52l1.997-3.46a.45.45 0 00-.164-.614.45.45 0 00-.614.164l-2.022 3.503A13.35 13.35 0 0012 7.5c-1.84 0-3.58.37-5.15.98L4.828 4.977a.45.45 0 00-.614-.164.45.45 0 00-.164.614l1.997 3.46C2.78 10.73.9 13.68.9 17.01h22.2c0-3.33-1.88-6.28-5.218-8.19z"/></svg>
-                For Android
-              </span>
-              <p class="developer">by Alislamiah</p>
-            </div>
-          </div>
-          <p class="app-desc">
-            Learn programming and build platforms — تطبيق أساسي يساعدك على تعلّم البرمجة وبناء المنصات. تحميل مباشر وآمن.
-          </p>
-          <div class="app-actions">
-            <a
-              class="btn btn-primary"
-              href="https://alislamiah.github.io/Alislamiah-_net.-store/base.apk"
-              download="base.apk"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              تحميل مباشر
-            </a>
-            <button class="btn btn-secondary" type="button" onclick="alert('الإصدار 1.0.0\nالحجم: ~135 KB\nمتوافق مع Android 5.0+')">
-              التفاصيل
-            </button>
-          </div>
-          <div class="stats">
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-              4.8
-            </span>
-            <span>حجم ~135 KB</span>
-            <span>مجاني</span>
-          </div>
-        </article>
+  <section class="section-title">
+    <h1>Explore apps</h1>
+    <p>Discover applications from Alislamiah and its developers.</p>
+  </section>
+
+  <div id="appsList">
+
+    <article class="app-card" id="midadApp">
+
+      <div class="app-icon">
+        <img src="icon.jpg" alt="Midad">
       </div>
 
-      <div class="empty-state" id="emptyState">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.3-4.3"/>
-        </svg>
-        <p>لا توجد تطبيقات مطابقة لبحثك</p>
+      <div class="app-info">
+
+        <h2>مداد</h2>
+
+        <div class="developer">
+          Nazim10-u
+        </div>
+
+        <p class="description">
+          منصة تطوير المواقع والتطبيقات وتعلم البرمجة
+        </p>
+
+        <div class="app-bottom">
+
+          <span class="android-label">
+            Android application
+          </span>
+
+          <a
+            class="download-btn"
+            href="https://alislamiah.github.io/Alislamiah-_net.-store/base.apk"
+            download="base.apk"
+          >
+            <span>↓</span>
+            Download for Android
+          </a>
+
+        </div>
+
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <p>© 2026 Alislamiah Store — Learn programming and build platforms</p>
-    <p style="margin-top:6px">
-      <a href="https://alislamiah.github.io/Alislamiah-_net.-store/base.apk">تحميل مباشر للـ APK</a>
-    </p>
-  </footer>
+    </article>
 
-  <script>
-    const searchInput = document.getElementById('searchInput');
-    const appsGrid = document.getElementById('appsGrid');
-    const emptyState = document.getElementById('emptyState');
-    const cards = appsGrid.querySelectorAll('.app-card');
+  </div>
 
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      let visible = 0;
-      cards.forEach(card => {
-        const name = (card.dataset.name || '') + ' ' + card.textContent;
-        const match = !q || name.toLowerCase().includes(q);
-        card.style.display = match ? '' : 'none';
-        if (match) visible++;
-      });
-      emptyState.classList.toggle('visible', visible === 0);
-    });
-  </script>
+  <div class="empty" id="emptyMessage">
+    No apps found.
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Alislamiah Store. All rights reserved.
+  <br><br>
+  الإسلامية دائما الأفضل
+</footer>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const midadApp = document.getElementById("midadApp");
+const emptyMessage = document.getElementById("emptyMessage");
+
+searchInput.addEventListener("input", function(){
+
+  const query = this.value.trim().toLowerCase();
+
+  const content = [
+    "مداد",
+    "midad",
+    "nazim10-u",
+    "منصة تطوير المواقع والتطبيقات وتعلم البرمجة",
+    "android"
+  ].join(" ").toLowerCase();
+
+  const found = content.includes(query);
+
+  midadApp.style.display = found ? "flex" : "none";
+  emptyMessage.style.display = found ? "none" : "block";
+
+});
+</script>
+
 </body>
 </html>
