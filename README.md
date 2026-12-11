@@ -197,6 +197,48 @@ footer{
    </div>
   </article>
 
+
+  <!-- MICROSOFT STORE -->
+  <article class="app-card"
+   data-search="microsoft store microsoft corporation مايكروسوفت ستور مايكروسوفت متجر microsoft android">
+
+   <div class="app-icon">
+    <img src="Microsoft-store.png" alt="Microsoft Store">
+   </div>
+
+   <div class="app-info">
+
+    <h2>Microsoft Store</h2>
+
+    <div class="developer">
+     Microsoft corporation
+    </div>
+
+    <p class="description">
+     Microsoft Store
+    </p>
+
+    <div class="app-bottom">
+
+     <span class="android-label">
+      Android application
+     </span>
+
+     <a class="download-btn"
+      href="https://alislamiah.github.io/Alislamiah-_net.-store/Microsoft%20Store.apk"
+      download="Microsoft Store.apk">
+
+      <span>↓</span>
+      Download for Android
+
+     </a>
+
+    </div>
+
+   </div>
+  </article>
+
+
  </div>
 
  <div class="empty" id="emptyMessage">
