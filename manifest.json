@@ -1,0 +1,21 @@
+{
+  "id": "/index.html",
+  "name": "Alislamiah store",
+  "short_name": "Alislamiah store",
+  "version": "23456465.3.6.0",
+  "description": "Alislamiah store - متجر تطبيقات شبكة الإسلامية",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1320",
+  "icons": [
+    {
+      "src": "Alislamiah store.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
