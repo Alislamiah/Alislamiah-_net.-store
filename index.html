@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#071326">
 <title>Alislamiah Store</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="Alislamiah store.png">
+<meta name="mobile-web-app-capable" content="yes">
 
 <style>
 *{
@@ -80,6 +83,10 @@ header{
 .description{
  color:#c0cde0;font-size:14px;line-height:1.8;
  margin-top:13px;max-width:570px;
+}
+.app-meta{
+ display:flex;flex-wrap:wrap;gap:10px;
+ margin-top:12px;font-size:12px;color:#9db3d2;
 }
 .app-bottom{
  display:flex;align-items:center;justify-content:space-between;
@@ -196,44 +203,24 @@ footer{
    </div>
   </article>
 
-
   <!-- MICROSOFT STORE -->
   <article class="app-card"
    data-search="microsoft store microsoft corporation مايكروسوفت ستور مايكروسوفت متجر microsoft android">
-
    <div class="app-icon">
     <img src="Microsoft-store.png" alt="Microsoft Store">
    </div>
-
    <div class="app-info">
-
     <h2>Microsoft Store</h2>
-
-    <div class="developer">
-     Microsoft corporation
-    </div>
-
-    <p class="description">
-     Microsoft Store
-    </p>
-
+    <div class="developer">Microsoft corporation</div>
+    <p class="description">Microsoft Store</p>
     <div class="app-bottom">
-
-     <span class="android-label">
-      Android application
-     </span>
-
+     <span class="android-label">Android application</span>
      <a class="download-btn"
       href="https://alislamiah.github.io/Alislamiah-_net.-store/Microsoft%20Store.apk"
       download="Microsoft Store.apk">
-
-      <span>↓</span>
-      Download for Android
-
+      <span>↓</span> Download for Android
      </a>
-
     </div>
-
    </div>
   </article>
 
@@ -246,9 +233,7 @@ footer{
    <div class="app-info">
     <h2>Alislamiah Files Manager</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     Manage your files for your Android phone
-    </p>
+    <p class="description">Manage your files for your Android phone</p>
     <div class="app-meta">
      <span class="size">7.05 MB</span>
      <span class="version">v1.0.0</span>
@@ -274,9 +259,7 @@ footer{
    <div class="app-info">
     <h2>Alislamiah Credit Card 💳</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     Manage your Alislamiah bank account
-    </p>
+    <p class="description">Manage your Alislamiah bank account</p>
     <div class="app-meta">
      <span class="size">6.98 MB</span>
      <span class="version">v3.6.0</span>
@@ -302,9 +285,7 @@ footer{
    <div class="app-info">
     <h2>Alislamiah Crash Word</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     Brain Game from Alislamiah AATB Games
-    </p>
+    <p class="description">Brain Game from Alislamiah AATB Games</p>
     <div class="app-meta">
      <span class="size">7.76 MB</span>
      <span class="version">v7.8.9</span>
@@ -330,9 +311,7 @@ footer{
    <div class="app-info">
     <h2>Midad EBPS</h2>
     <div class="developer">Nazim10-u</div>
-    <p class="description">
-     Make your presentations professionally
-    </p>
+    <p class="description">Make your presentations professionally</p>
     <div class="app-meta">
      <span class="size">8.01 MB</span>
      <span class="version">v10.8.1</span>
@@ -358,15 +337,14 @@ footer{
    <div class="app-info">
     <h2>Alislamiah Sales</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     Manage your sales professionally
-    </p>
+    <p class="description">Manage your sales professionally</p>
     <div class="app-meta">
      <span class="size">8.24 MB</span>
      <span class="version">v3.26073.2</span>
      <span class="safety">Safe download</span>
     </div>
     <div class="app-bottom">
+     <span class="android-label">Android App</span>
      <a class="download-btn"
       href="https://alislamiah.github.io/Alislamiah-_net.-store/Alislamiah%20Sales.apk"
       download="Alislamiah Sales.apk">
@@ -385,9 +363,7 @@ footer{
    <div class="app-info">
     <h2>Alislamiah AATB Games</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     A big Group Game from Alislamiah
-    </p>
+    <p class="description">A big Group Game from Alislamiah</p>
     <div class="app-meta">
      <span class="size">7.37 MB</span>
      <span class="version">v2612.1.1</span>
@@ -413,9 +389,7 @@ footer{
    <div class="app-info">
     <h2>Alislamiah BI</h2>
     <div class="developer">Alislamiah Company</div>
-    <p class="description">
-     Analyze your sales with ease and Business intelligence
-    </p>
+    <p class="description">Analyze your sales with ease and Business intelligence</p>
     <div class="app-meta">
      <span class="size">6.84 MB</span>
      <span class="version">v2.2.261207.21339774</span>
@@ -431,7 +405,6 @@ footer{
     </div>
    </div>
   </article>
-
 
  </div>
 
@@ -465,6 +438,12 @@ searchInput.addEventListener("input",function(){
 
  emptyMessage.style.display=count===0?"block":"none";
 });
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js");
+ });
+}
 </script>
 
 </body>
